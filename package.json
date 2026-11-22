@@ -1,40 +1,36 @@
 {
-  "name": "react-tailwind-css-starter-pack",
-  "version": "0.1.0",
+  "name": "abhishek-mittal-portfolio",
+  "version": "1.0.0",
   "private": true,
-  "homepage": ".",
+  "description": "Portfolio site of Abhishek Mittal, with a resume-backed chat assistant.",
+  "author": "Abhishek Mittal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhimittal1/Me.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abhimittal1/Me/issues"
+  },
   "dependencies": {
-    "framer-motion": "^12.38.0",
     "lucide-react": "^0.577.0",
+    "nodemailer": "^6.10.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-markdown": "^8.0.7",
+    "react-markdown": "^9.1.0",
     "react-router-dom": "^7.13.1",
     "react-scripts": "5.0.1",
     "rehype-highlight": "^7.0.2",
     "rehype-raw": "^7.0.0",
-    "remark-gfm": "^4.0.1",
-    "web-vitals": "^2.1.4"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/thepranaygupta/react-tailwind-css-starter-pack.git"
-  },
-  "author": "Pranay Gupta",
-  "bugs": {
-    "url": "https://github.com/thepranaygupta/react-tailwind-css-starter-pack/issues"
+    "remark-gfm": "^4.0.1"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "eject": "react-scripts eject",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "test:api": "node api/_chat.test.js"
   },
   "eslintConfig": {
     "extends": [
-      "react-app",
-      "react-app/jest"
+      "react-app"
     ]
   },
   "browserslist": {
@@ -51,7 +47,6 @@
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",
-    "gh-pages": "^6.3.0",
     "tailwindcss": "^3.2.7"
   }
 }

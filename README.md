@@ -1,31 +1,36 @@
-# React & Tailwind CSS Starter Pack
+# Abhishek Mittal: portfolio
 
-This is a starter pack for creating React projects with Tailwind CSS configured. It uses React version **18.2** and Tailwind CSS version **3.2**.
+Source for [abhishekmittalai.com](https://www.abhishekmittalai.com). React (Create React App) + Tailwind on the front end, one Vercel serverless function for the chat assistant.
 
-## Usage
+## Where the content comes from
 
-This starter pack includes a basic setup for using **Tailwind CSS with React**. To start building your own components and styles, follow these steps:
+- `src/data/profile.json` holds everything about me: summary, experience, education, skills, featured projects, achievements and certifications. Every section and the chat assistant read from it, so updating the site means editing this one file (and replacing `public/Abhishek_Mittal.pdf`).
+- The full project archive table (`/archive`), each project's README (`/project/:repo`), the contribution graph and the footer's last-pushed line load live from GitHub.
 
-1. Clone the repository to your local machine.
-    ```sh
-    git clone https://github.com/abhimittal1/Me.git
-    ```
+## Chat assistant
 
-1. Install the required packages.
-    ```sh
-    cd react-tailwind-css-starter-pack
-    npm install
-    ```
+`api/chat.js` takes `{ message, history }`, builds a system prompt from `profile.json`, and calls OpenAI (`gpt-4o`). It caps message length, history and reply size, and limits tool calls to three rounds. When a visitor leaves an email or asks something the profile can't answer, it emails me over SMTP.
 
-1. Start the development server.
-    ```sh
-    npm start
-    ```
-1. Open the project in your browser at [`http://localhost:3000`](http://localhost:3000) to view your project.
-1. Create your React components and add your styles using Tailwind classes. You can also create new CSS files and import them into your components.
+Check it without hitting OpenAI:
 
-The project is set up to use `postcss-cli` to process your CSS files. You can add your own `tailwind.config.js` file to customize your Tailwind setup.
+```sh
+npm run test:api
+```
 
-## Contributing
+## Running locally
 
-Contributions are welcome! If you have any suggestions or find any issues, please feel free to open an issue or a pull request.
+```sh
+npm install
+npx vercel dev      # site and /api/chat together on http://localhost:3000
+```
+
+`npm start` also works but serves only the front end, so the chat will show an error.
+
+## Environment variables (set in Vercel)
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | yes | Chat replies |
+| `SMTP_USER`, `SMTP_PASSWORD` | no | Lead and unanswered-question emails (Gmail needs an app password) |
+| `SMTP_HOST`, `SMTP_PORT` | no | Default `smtp.gmail.com`, `587` |
+| `NOTIFY_EMAIL` | no | Where those emails go; defaults to `SMTP_USER` |

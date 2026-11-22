@@ -1,0 +1,162 @@
+{
+  "name": "Abhishek Mittal",
+  "role": "Associate AI Engineer",
+  "location": "Delhi, India",
+  "email": "mittalabhishek667@gmail.com",
+  "website": "https://www.abhishekmittalai.com",
+  "resume": "/Abhishek_Mittal.pdf",
+  "links": {
+    "github": "https://github.com/abhimittal1",
+    "linkedin": "https://www.linkedin.com/in/abhishek-mittal-baa084247/"
+  },
+  "githubUsername": "abhimittal1",
+  "tagline": "I build LLM and multi-agent systems that run in production, from fine-tuning and retrieval to the backends around them.",
+  "summary": [
+    "I'm an Associate AI Engineer at E Solutions in Noida, promoted to full-time after six months as an intern. Day to day I fine-tune language models, wire up RAG pipelines and build multi-agent workflows that hand off work over WebSockets and REST APIs.",
+    "Before that I interned at DRID, building neuro-cognitive training games with voice and gesture input in OpenCV and MediaPipe, paired with a Random Forest cognitive-load classifier. That work is under review for a conference publication.",
+    "Outside of work I build end-to-end systems in Python, FastAPI, PostgreSQL and React: multi-agent assistants, transactional backends and privacy-first computer vision tools. I've also solved 500+ DSA problems across LeetCode and Codeforces."
+  ],
+  "experience": [
+    {
+      "role": "Associate AI Engineer",
+      "company": "E Solutions",
+      "location": "Noida",
+      "start": "Jul 2026",
+      "end": null,
+      "note": "Promoted to full-time after internship (AI Engineer Intern, Jan 2026 – Jun 2026)",
+      "certificate": "https://drive.google.com/file/d/10bw3QJFuOHZG9LDTKn4q4ly2c04x-AeN/view?usp=drivesdk",
+      "bullets": [
+        "Fine-tuned transformer-based language models with supervised fine-tuning (SFT) and preference optimization using PyTorch and Hugging Face, and integrated a RAG pipeline with vector search for domain-specific Q&A; estimated 15–20% improvement in response quality over the base model based on side-by-side comparison of sample outputs.",
+        "Designed and developed an agentic recruitment system that converts a single natural-language hiring request into an end-to-end workflow, orchestrating specialized agents for candidate sourcing, screening, and interview initiation with real-time handoffs over WebSockets.",
+        "Built and deployed NLP pipelines for text classification and named entity recognition (NER) using transformer-based models, exposing production-ready LLM inference services through REST APIs for downstream integration; contributed to a Django REST backend and validated endpoints with Postman."
+      ],
+      "stack": ["PyTorch", "Hugging Face", "SFT", "RAG", "LangGraph", "WebSockets", "Django REST"]
+    },
+    {
+      "role": "Game Development Intern",
+      "company": "DRID",
+      "location": "Noida",
+      "start": "Jun 2025",
+      "end": "Jul 2025",
+      "certificate": "https://drive.google.com/file/d/1bdyZ58-UwFIkXmuIB9LN1qDfssFi_ymH/view?usp=sharing",
+      "bullets": [
+        "Designed three neuro-cognitive games (Digit Span, Stroop Suite, Stress Trainer) achieving 95% accuracy; integrated a Random Forest classifier to detect cognitive load from behavioral signals at 87% accuracy.",
+        "Implemented multimodal inputs (voice, gesture, QR) using OpenCV and MediaPipe; delivered Python applications with analytics dashboards and CSV export. Under review for conference publication (Google Scholar indexed)."
+      ],
+      "stack": ["Python", "OpenCV", "MediaPipe", "Scikit-learn"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Jaypee Institute of Information Technology (JIIT)",
+      "location": "Noida",
+      "degree": "B.Tech. in Electronics and Communication Engineering",
+      "grade": "CGPA: 7.27",
+      "start": "Aug 2022",
+      "end": "Jul 2026"
+    }
+  ],
+  "skills": [
+    { "group": "Languages", "items": ["Python", "C++", "JavaScript (ES6+)", "TypeScript"] },
+    { "group": "LLM & Agentic Systems", "items": ["LangGraph", "LangChain", "OpenAI Agents SDK", "Google ADK", "RAG", "pgvector"] },
+    { "group": "ML & NLP", "items": ["PyTorch", "Hugging Face Transformers", "SFT", "Preference Optimization", "LoRA", "QLoRA", "Scikit-learn", "OpenCV"] },
+    { "group": "Backend & Data", "items": ["FastAPI", "Django", "Flask", "REST APIs", "WebSockets", "Celery", "SQLAlchemy", "PostgreSQL", "Redis", "MongoDB"] },
+    { "group": "Frontend & Cloud/DevOps", "items": ["React.js", "Next.js", "Node.js", "Docker", "Supabase", "Vercel", "Render", "Sentry", "Postman"] }
+  ],
+  "projects": [
+    {
+      "title": "Agentic Hospital Management System",
+      "repo": "Hospital_Agentic_System",
+      "url": "https://github.com/abhimittal1/Hospital_Agentic_System",
+      "stack": ["Python", "FastAPI", "LangGraph", "Google Gemini", "SQLite"],
+      "bullets": [
+        "Architected a LangGraph multi-agent hospital assistant (Coordinator, Planner, Booking, Lab, Validator, Notification agents) executing patient care requests; a Gemini 2.5 Flash receptionist handles per-session memory, identification and auto-registration, delegating to a parallel graph where booking and lab agents run concurrently.",
+        "Implemented a self-correcting validator agent with a bounded retry loop verifying task completion against tool outputs, with automatic fallback to a general practitioner; exposed via FastAPI chat and one-shot REST endpoints."
+      ]
+    },
+    {
+      "title": "CareerOS – AI Job Application Assistant",
+      "repo": "ApplyWise",
+      "url": "https://github.com/abhimittal1/ApplyWise",
+      "demo": "https://apply-wise-self.vercel.app",
+      "stack": ["FastAPI", "React", "PostgreSQL", "pgvector", "Redis", "GPT-4o"],
+      "bullets": [
+        "Architected a full-stack AI career platform with RAG over uploaded documents, 1536-D pgvector semantic job matching, and multi-factor scoring (skills 40%, semantic fit 30%, projects 15%, education 10%, location 5%).",
+        "Generates tailored resumes, cover letters, and interview prep guides per job through an asynchronous Celery and Redis pipeline; Google OAuth and JWT authentication, Kanban application tracker, deployed via Docker Compose."
+      ]
+    },
+    {
+      "title": "Real-Time Inventory & Audit Platform",
+      "repo": null,
+      "demo": "https://web-inventory-eta.vercel.app/login",
+      "stack": ["FastAPI", "SQLAlchemy", "PostgreSQL", "Supabase", "React", "WebSockets"],
+      "bullets": [
+        "Built a FastAPI REST and WebSocket backend with a React/Vite SPA; prevented double-spending of stock under concurrent updates with row-level locking (SELECT ... FOR UPDATE) in atomic PostgreSQL transactions and Numeric(12,3) quantities.",
+        "Designed an immutable append-only movement ledger and admin audit trail (IP, user agent, JSON diffs); WebSocket broadcasts push stock updates and threshold alerts to dashboards in under 1s, replacing polling.",
+        "Secured with JWT auth, bcrypt hashing, role-based access control (admin vs. operator), slowapi rate limiting, and PostgreSQL RLS; containerized with Docker Compose and deployed on Vercel and Supabase with Sentry monitoring."
+      ]
+    },
+    {
+      "title": "Privacy-Preserving Campus Security",
+      "repo": "privacy-campus-security",
+      "url": "https://github.com/abhimittal1/privacy-campus-security",
+      "stack": ["Python", "ResNet-50", "Flask", "Socket.IO", "MQTT", "SQLite", "Docker"],
+      "bullets": [
+        "Built a privacy-aware campus security platform with few-shot face recognition (ResNet-50, 512-D embeddings) persisting no raw images or plaintext IDs, plus a real-time Flask/Socket.IO dashboard with live webcam enrollment and verification.",
+        "Engineered an access-control engine (forced-entry, tailgate, loitering, left-object detection) with SMTP/SMS alert escalation; under 200ms CPU inference at 10-camera load, 483+ unit and integration tests, Dockerized with an MQTT broker."
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "ZS Campus Beats Tech Challenge – Top 125 Winners",
+      "date": "2025",
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/posts/abhishek-mittal-baa084247_zscampusbeats-techchallenge-teamwork-activity-7333869309120663553-9TCh" }
+      ]
+    },
+    {
+      "title": "Adobe GenSolve Hackathon – Round 2 qualifier",
+      "date": "Aug 2024",
+      "detail": "80% accuracy on symmetry detection and shape recognition.",
+      "links": [
+        { "label": "Link", "url": "https://drive.google.com/file/d/1Yv6Qv6XtWHnQXLKQLuiyPVoh01ZLSWiX/view?usp=sharing" }
+      ]
+    },
+    {
+      "title": "Solved 500+ Data Structures & Algorithms problems",
+      "date": null,
+      "links": [
+        { "label": "LeetCode", "url": "https://leetcode.com/u/abhishekmittal24gold/" },
+        { "label": "Codeforces", "url": "https://codeforces.com/profile/abhishekmittal2160" }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Foundations of Agentic AI",
+      "issuer": "Microsoft Learn",
+      "link": "https://learn.microsoft.com/api/achievements/share/en-us/AbhishekMittal-1606/CR7S46V9?sharingId=DE3302BDC9967BCF"
+    },
+    {
+      "title": "Principles of Generative AI",
+      "issuer": "Infosys",
+      "link": "https://drive.google.com/file/d/1v1ulM7Jl8qe7teQhaQyR2DAtIxBjl4ei/view"
+    },
+    {
+      "title": "Data Science Tools",
+      "issuer": "IBM",
+      "link": "https://drive.google.com/file/d/1fOKd5Ozdh4QYTmeCShI9aP8lSSpHBCvM/view"
+    },
+    {
+      "title": "Machine Learning A-Z",
+      "issuer": "Udemy",
+      "link": "https://drive.google.com/file/d/15k6_7ZqG5Z5wXZu9J9wNszd3qoBrN3vJ/view?usp=sharing"
+    }
+  ],
+  "chatStarters": [
+    "Tell me about the agentic recruitment system at E Solutions",
+    "How does the hospital multi-agent graph work?",
+    "How does the inventory platform prevent double-spending?"
+  ]
+}

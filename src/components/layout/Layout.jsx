@@ -1,95 +1,61 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import { Sun, Moon } from "lucide-react";
+import { useTheme } from "../../hooks/useTheme";
 import ChatWidget from "../ui/ChatWidget";
 
-const pageVariants = {
-  initial: { opacity: 0, y: 16 },
-  enter: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
-  exit: { opacity: 0, y: -12, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } },
-};
-
 export default function Layout() {
-  const location = useLocation();
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 24,
-    restDelta: 0.001,
-  });
-
-  const [showTop, setShowTop] = useState(false);
+  const { pathname, hash } = useLocation();
+  const { isDark, toggle } = useTheme();
+  const spotRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 400);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || reduced) return;
+
+    let raf = 0;
+    let x = 0;
+    let y = 0;
+    const onMove = (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (spotRef.current) {
+          spotRef.current.style.setProperty("--mx", `${x}px`);
+          spotRef.current.style.setProperty("--my", `${y}px`);
+        }
+      });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
-  // Scroll to top on route change
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
-
   return (
-    <div className="noise-overlay">
-      {/* Scroll progress bar */}
-      <motion.div
-        style={{
-          scaleX,
-          background: "linear-gradient(90deg, var(--primary), var(--accent))",
-        }}
-        className="fixed top-0 left-0 right-0 z-[9999] h-[2px] origin-left"
-      />
+    <div className="relative min-h-screen">
+      <div ref={spotRef} className="spotlight" aria-hidden="true" />
 
-      <Navbar />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+        className="fixed top-4 right-4 z-40 h-9 w-9 flex items-center justify-center rounded-md border border-[var(--border)] bg-[var(--card-blur)] backdrop-blur-md text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+      >
+        {isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+      </button>
 
-      <main className="overflow-x-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            variants={pageVariants}
-            initial="initial"
-            animate="enter"
-            exit="exit"
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
-      </main>
-
-      <Footer />
-
-      {/* Back-to-top button */}
-      <AnimatePresence>
-        {showTop && (
-          <motion.button
-            key="back-to-top"
-            initial={{ opacity: 0, y: 20, scale: 0.8 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.8 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Back to top"
-            className="fixed bottom-8 right-24 z-50 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] text-white shadow-xl shadow-[var(--primary)]/25 hover:shadow-2xl hover:shadow-[var(--primary)]/30 hover:scale-110 transition-all duration-300"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-5 w-5"
-            >
-              <path d="M18 15l-6-6-6 6" />
-            </svg>
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <div key={pathname} className="page-fade">
+        <Outlet />
+      </div>
 
       <ChatWidget />
     </div>
